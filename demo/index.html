@@ -50,6 +50,9 @@
 <b>Detected QR code: </b>
 <span id="cam-qr-result">None</span>
 <br>
+<b>Binary data (hex): </b>
+<span id="cam-qr-result-binary"></span>
+<br>
 <b>Last detected at: </b>
 <span id="cam-qr-result-timestamp"></span>
 <br>
@@ -61,6 +64,9 @@
 <input type="file" id="file-selector">
 <b>Detected QR code: </b>
 <span id="file-qr-result">None</span>
+<br>
+<b>Binary data (hex): </b>
+<span id="file-qr-result-binary"></span>
 
 <!--<script src="../qr-scanner.umd.min.js"></script>-->
 <!--<script src="../qr-scanner.legacy.min.js"></script>-->
@@ -80,8 +86,14 @@
     const fileQrResult = document.getElementById('file-qr-result');
 
     function setResult(label, result) {
-        console.log(result.data);
+        console.log(result);
         label.textContent = result.data;
+        const binaryLabel = document.getElementById(label.id + '-binary');
+        if (result.binaryData) {
+            binaryLabel.textContent = [...result.binaryData].map(b => b.toString(16).padStart(2, '0')).join(' ');
+        } else {
+            binaryLabel.textContent = '';
+        }
         camQrResultTimestamp.textContent = new Date().toString();
         label.style.color = 'teal';
         clearTimeout(label.highlightTimeout);
@@ -160,13 +172,22 @@
     // ####### File Scanning #######
 
     fileSelector.addEventListener('change', event => {
+        console.log('File selector change event fired.');
         const file = fileSelector.files[0];
         if (!file) {
+            console.log('No file selected.');
             return;
         }
+        console.log('File selected:', file.name);
         QrScanner.scanImage(file, { returnDetailedScanResult: true })
-            .then(result => setResult(fileQrResult, result))
-            .catch(e => setResult(fileQrResult, { data: e || 'No QR code found.' }));
+            .then(result => {
+                console.log('Scan successful:', result);
+                setResult(fileQrResult, result);
+            })
+            .catch(e => {
+                console.error('Scan failed:', e);
+                setResult(fileQrResult, { data: e || 'No QR code found.' });
+            });
     });
 </script>
 

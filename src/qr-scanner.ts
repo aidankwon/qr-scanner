@@ -520,10 +520,17 @@ class QrScanner {
                         qrEngineWorker.removeEventListener('error', onError);
                         clearTimeout(timeout);
                         if (event.data.data !== null) {
-                            resolve({
+                            const result: QrScanner.ScanResult = {
                                 data: event.data.data,
                                 cornerPoints: QrScanner._convertPoints(event.data.cornerPoints, scanRegion),
-                            });
+                            };
+                            if (event.data.binaryData) {
+                                result.binaryData = new Uint8Array(event.data.binaryData);
+                            }
+                            if (event.data.chunks) {
+                                result.chunks = event.data.chunks;
+                            }
+                            resolve(result);
                         } else {
                             reject(QrScanner.NO_QR_CODE_FOUND);
                         }
@@ -1093,6 +1100,8 @@ declare namespace QrScanner {
 
     export interface ScanResult {
         data: string;
+        binaryData?: Uint8Array;
+        chunks?: any[];
         // In clockwise order, starting at top left, but this might not be guaranteed in the future.
         cornerPoints: QrScanner.Point[];
     }

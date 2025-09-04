@@ -109,6 +109,8 @@ declare namespace QrScanner {
     }
     interface ScanResult {
         data: string;
+        binaryData?: Uint8Array;
+        chunks?: any[];
         cornerPoints: QrScanner.Point[];
     }
 }
