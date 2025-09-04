@@ -124,7 +124,11 @@ To use the default value for an option, omit it or supply `undefined`.
 
 Results passed to the callback depend on whether an options object was provided:
 - If no options object was provided, the result is a string with the read QR code's content. The simple string return type is for backwards compatibility, is now deprecated and will be removed in the future.
-- If an options object was provided the result is an object with properties `data` which is the read QR code's string content and `cornerPoints` which are the corner points of the read QR code's outline on the camera stream.
+- If an options object was provided the result is an object with properties:
+  - `data`: The decoded string data of the QR code.
+  - `binaryData`: The raw binary data of the QR code as a `Uint8Array`. This is useful for QR codes that are not encoded in UTF-8.
+  - `chunks`: The raw chunks of the QR code.
+  - `cornerPoints`: The corner points of the QR code's outline on the camera stream.
 
 To avoid usage of the deprecated api if you're not supplying any other options, you can supply `{ returnDetailedScanResult: true }` to enable the new api and get the detailed scan result.
 
@@ -178,7 +182,11 @@ To use the default value for an option, omit it or supply `undefined`.
 
 Returned results depend on whether an options object was provided:
 - If no options object was provided, the result is a string with the read QR code's content. The simple string return type is for backwards compatibility, is now deprecated and will be removed in the future.
-- If an options object was provided the result is an object with properties `data` which is the read QR code's string content and `cornerPoints` which are the corner points of the read QR code's outline on the camera stream.
+- If an options object was provided the result is an object with properties:
+  - `data`: The decoded string data of the QR code.
+  - `binaryData`: The raw binary data of the QR code as a `Uint8Array`. This is useful for QR codes that are not encoded in UTF-8.
+  - `chunks`: The raw chunks of the QR code.
+  - `cornerPoints`: The corner points of the QR code's outline on the camera stream.
 
 To avoid usage of the deprecated api if you're not supplying any other options, you can supply `{ returnDetailedScanResult: true }` to enable the new api and get the detailed scan result.
 
